@@ -82,11 +82,11 @@
 <body>
   <main>
     <h1>Privacy Policy for DayKlip</h1>
-    <p class="meta">Effective Date: December 10, 2026 &bull; Developer: Nafis Ansari</p>
+    <p class="meta">Effective Date: December 21, 2026 &bull; Developer: Nafis Ansari</p>
 
     <p>
       <strong>DayKlip</strong> (package ID: <code>in.dayledger.app</code>, web app at
-      <a href="https://dayledger-in.netlify.app">dayledger-in.netlify.app</a>) is an offline-first
+      <a href="https://dayklip.pages.dev">dayklip.pages.dev</a>) is an offline-first
       personal productivity app for managing daily tasks, expenses, and notes. Your privacy matters,
       and DayKlip is designed so that your personal data stays on your device.
     </p>
@@ -94,8 +94,9 @@
     <h2>1. Information Stored Locally on Your Device</h2>
     <p>
       DayKlip does not require an account, login, or registration. All content you create inside the
-      app—including tasks, reminders, expense entries, monthly budgets, notes, checklists, and theme
-      preferences—is stored locally on your device. We do not collect, read, sell, or share this
+      app—including tasks, reminders, expense entries, monthly budgets, custom spend categories, notes, checklists, attached note photos, hashed
+      note-lock passwords (PBKDF2 with random salt), and theme preferences—is stored locally on
+      your device (using localStorage and IndexedDB). We do not collect, read, sell, or share this
       personal content.
     </p>
 
@@ -111,7 +112,9 @@
     <h2>3. Device Permissions &amp; Optional Features</h2>
     <ul>
       <li><strong>Notifications &amp; Alarms:</strong> Used only when you schedule task reminders or set an alarm through your device's clock app.</li>
-      <li><strong>Backup &amp; Restore:</strong> When you use the JSON backup or restore option, files are exported to or imported from your own device storage at your direct request.</li>
+      <li><strong>Photos &amp; Local Media:</strong> Photos you attach to notes are stored locally on your device in IndexedDB and are never uploaded to any server. When you export a JSON backup, note images are included in that backup file so they can be restored on a new device.</li>
+      <li><strong>Biometric Authentication:</strong> If you enable fingerprint or device biometric unlock for Private Notes, verification is handled strictly by Android's system BiometricPrompt. DayKlip never accesses, stores, or transmits your biometric data.</li>
+      <li><strong>Backup &amp; Restore:</strong> When you use the JSON backup or restore option, files are exported to or imported from your own device storage at your direct request. Note-lock passwords are never included in exported backup files.</li>
       <li><strong>Share:</strong> Used only when you explicitly choose to share a note, task, or backup file using Android's system share sheet.</li>
     </ul>
 
@@ -150,7 +153,7 @@
     <ul>
       <li><strong>Developer:</strong> Nafis Ansari</li>
       <li><strong>Email:</strong> <a href="mailto:nafisansari5699@gmail.com">nafisansari5699@gmail.com</a></li>
-      <li><strong>Website:</strong> <a href="https://dayledger-in.netlify.app">https://dayledger-in.netlify.app</a></li>
+      <li><strong>Website:</strong> <a href="https://dayklip.pages.dev">https://dayklip.pages.dev</a></li>
     </ul>
 
     <footer>
