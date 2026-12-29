@@ -143,74 +143,101 @@
   <main>
     <p class="brand">DayKlip</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective Date: December 23, 2026 &middot; Developer: Nafis Ansari</p>
+    <p class="meta">Effective Date: December 29, 2026 &middot; Developer: Nafis Ansari</p>
 
     <p>
       <strong>DayKlip</strong> (package ID: <code>in.dayledger.app</code>, web app at
       <a href="https://dayklip.pages.dev">dayklip.pages.dev</a>) is an offline-first
-      personal productivity app for managing daily tasks, expenses, and notes. Your privacy matters,
-      and DayKlip is designed so that your personal data stays on your device.
+      personal productivity app for managing daily tasks, expenses, and notes. Signing in is
+      completely optional—you can use DayKlip purely on your device, or sign in with Google to
+      sync and back up your data securely across devices.
     </p>
 
     <h2>1. Information Stored Locally on Your Device</h2>
     <p>
-      DayKlip does not require an account, login, or registration. All content you create inside the
-      app—including tasks, reminders, expense entries, monthly budgets, custom spend categories,
-      notes, checklists, attached note photos, hashed note-lock passwords (PBKDF2 with random salt),
-      and theme preferences—is stored locally on your device (using localStorage and IndexedDB).
-      On Android, Private Notes content is additionally encrypted on-device using AES-256-GCM backed
-      by the Android Keystore. We do not collect, read, sell, or share this personal content.
+      Even without an account, all content you create inside DayKlip—including tasks, reminders,
+      expense entries, monthly budgets, custom spend categories, notes, checklists, trash items,
+      attached note photos, profile details (name, bio, optional avatar), hashed note-lock
+      passwords (PBKDF2 with random salt), and theme preferences—is stored locally on your device
+      using <code>localStorage</code> and <code>IndexedDB</code>. Offline note themes are also
+      cached locally on your device for instant offline access.
     </p>
 
-    <h2>2. Reminders &amp; Push Notifications</h2>
+    <h2>2. Optional Google Sign-In &amp; Cloud Sync</h2>
     <p>
-      If you enable task reminders and grant notification permission, DayKlip uses Firebase Cloud
-      Messaging (FCM) and a dedicated reminder scheduling service solely to deliver your scheduled
-      reminder notifications on time. Only the device notification token and the reminder schedule
-      details needed to trigger your alert are processed for this purpose, and they are never used
-      for advertising or profiling.
+      If you choose to sign in via <strong>Profile &rarr; Account &rarr; Continue with Google</strong>,
+      DayKlip uses <strong>Firebase Authentication</strong> and <strong>Cloud Firestore</strong>
+      (hosted in <code>asia-south1</code>, Mumbai, India) to keep your data backed up and synced
+      across your devices.
     </p>
-
-    <h2>3. Device Permissions &amp; Optional Features</h2>
     <ul>
-      <li><strong>Notifications &amp; Alarms:</strong> Used only when you schedule task reminders or set an alarm through your device's clock app.</li>
-      <li><strong>Photos &amp; Local Media:</strong> Photos you attach to notes are stored locally on your device in IndexedDB and are never uploaded to any server. When you export a JSON backup, note images are included in that backup file so they can be restored on a new device.</li>
-      <li><strong>Biometric Authentication:</strong> If you enable fingerprint or device biometric unlock for Private Notes, verification is handled strictly by Android's system BiometricPrompt. DayKlip never accesses, stores, or transmits your biometric data.</li>
-      <li><strong>Backup &amp; Restore:</strong> When you use the JSON backup or restore option, files are exported to or imported from your own device storage at your direct request. Note-lock passwords are never included in exported backup files.</li>
-      <li><strong>Share:</strong> Used only when you explicitly choose to share a note, task, or backup file using Android's system share sheet.</li>
+      <li><strong>Account identifier:</strong> Your Google account email address, display name, and unique Firebase User ID (UID) are used solely to authenticate you and isolate your workspace from all other accounts.</li>
+      <li><strong>Synced data:</strong> Tasks, spends, notes, trash items, custom spend categories, monthly budget, profile details (name, bio, theme, and avatar when within document size limits), and a salted PBKDF2 verifier hash for your Private Notes lock password are stored strictly under your private user path (<code>users/{uid}/data/snapshot</code>).</li>
+      <li><strong>Access control:</strong> Cloud Firestore security rules ensure that only the authenticated owner of an account can read or write that account's data. We do not sell, rent, or use your content for advertising.</li>
+      <li><strong>Isolated account switching:</strong> Switching accounts or signing out requires an active internet connection so your latest changes are saved first, after which the screen resets to a clean workspace so data never mixes between accounts.</li>
     </ul>
 
-    <h2>4. Third-Party Services &amp; Advertising</h2>
+    <h2>3. Private Notes &amp; Encryption</h2>
     <p>
-      DayKlip contains no third-party advertisements and does not sell or rent user data to third
-      parties. Firebase Cloud Messaging (Google) is used strictly for delivering user-requested push
+      Private Notes are protected with strong encryption so your sensitive notes stay private:
+    </p>
+    <ul>
+      <li><strong>On-device protection:</strong> On Android, Private Notes content is encrypted locally using <code>AES-256-GCM</code> backed by the Android Keystore.</li>
+      <li><strong>Cross-device zero-knowledge vault:</strong> When you sign in and unlock your Private Notes with your password, DayKlip derives an encryption key in memory using <code>PBKDF2</code> (100,000 iterations with random salt) and encrypts locked note content using <code>AES-256-GCM</code> before syncing to Cloud Firestore. Your actual plaintext note-lock password is <strong>never</strong> uploaded or stored in the cloud.</li>
+    </ul>
+
+    <h2>4. Reminders &amp; Push Notifications</h2>
+    <p>
+      If you enable task reminders and grant notification permission, DayKlip uses
+      <strong>Firebase Cloud Messaging (FCM)</strong> and a dedicated reminder scheduling service
+      solely to deliver your scheduled reminder notifications on time. Only the device notification
+      token and reminder schedule details needed to trigger your alert are processed, and they are
+      never used for advertising or profiling.
+    </p>
+
+    <h2>5. Device Permissions &amp; Optional Features</h2>
+    <ul>
+      <li><strong>Notifications &amp; Alarms:</strong> Used only when you schedule task reminders or exact alarms on your device.</li>
+      <li><strong>Photos &amp; Local Media:</strong> Photos you attach to notes are stored locally on your device in <code>IndexedDB</code> and are not uploaded to Cloud Firestore. When you export a JSON backup, note images are included so they can be restored manually.</li>
+      <li><strong>Biometric Authentication:</strong> If you enable fingerprint or device biometric unlock for Private Notes, verification is handled strictly by Android's system <code>BiometricPrompt</code>. DayKlip never accesses, stores, or transmits your biometric data.</li>
+      <li><strong>Backup &amp; Restore:</strong> When you export or import a JSON backup, files are saved to or read from your device storage at your direct request. Note-lock passwords are never included in exported JSON backup files.</li>
+      <li><strong>In-App Updates (Android):</strong> The Android app may check <code>version.json</code> to notify you when a newer signed APK is available and verifies the downloaded file's <code>SHA-256</code> hash before opening Android's installer (requiring the one-time <em>Install unknown apps</em> permission).</li>
+      <li><strong>Share:</strong> Used only when you explicitly share a note, task, or backup file through Android's system share sheet.</li>
+    </ul>
+
+    <h2>6. Third-Party Services &amp; Advertising</h2>
+    <p>
+      DayKlip contains <strong>no third-party advertisements</strong> and does not sell or rent
+      user data. Google Firebase services (<strong>Firebase Authentication</strong>,
+      <strong>Cloud Firestore</strong>, and <strong>Firebase Cloud Messaging</strong>) are used
+      strictly to provide optional account sync, cloud backup, and user-requested reminder
       notifications in accordance with
       <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
     </p>
 
-    <h2>5. Data Control &amp; Deletion</h2>
-    <p>
-      Because your data is stored locally on your device, you have full control over it at all times.
-      You can edit or delete individual tasks, expenses, and notes directly inside DayKlip, clear
-      all app data from your Android device settings, or uninstall the app to remove local data
-      completely.
-    </p>
+    <h2>7. Data Control, Sign Out &amp; Account Deletion</h2>
+    <ul>
+      <li><strong>Sign out:</strong> Available under <strong>Profile &rarr; Account &rarr; Sign out</strong>. Signing out clears the local screen (including the local note-lock password and attempts state) while keeping your cloud backup safe for when you return.</li>
+      <li><strong>Delete account permanently:</strong> You can permanently delete both your Firebase login and your Cloud Firestore backup directly inside the app at <strong>Profile &rarr; Account &rarr; Delete account</strong>. Deletion is permanent and immediately clears your local screen.</li>
+      <li><strong>Local data deletion:</strong> For data stored only on your device, you can edit or delete items directly in DayKlip, clear app storage in Android settings, or uninstall the app.</li>
+    </ul>
 
-    <h2>6. Children's Privacy</h2>
+    <h2>8. Children's Privacy</h2>
     <p>
       DayKlip is a general productivity app and does not knowingly collect personal information from
       children under the age of 13.
     </p>
 
-    <h2>7. Changes to This Privacy Policy</h2>
+    <h2>9. Changes to This Privacy Policy</h2>
     <p>
-      We may update this Privacy Policy from time to time if app features change. Any updates will
+      We may update this Privacy Policy from time to time as app features evolve. Any updates will
       be posted on this page with a revised effective date.
     </p>
 
-    <h2>8. Contact Us</h2>
+    <h2>10. Contact Us</h2>
     <p>
-      If you have any questions or concerns about this Privacy Policy or DayKlip, please contact:
+      If you have any questions or concerns about this Privacy Policy, your data, or account
+      deletion, please contact:
     </p>
     <ul>
       <li><strong>Developer:</strong> Nafis Ansari</li>
